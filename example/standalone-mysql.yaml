@@ -8,9 +8,9 @@ services:
     volumes:
       - ./standalone-logs/:/home/nacos/logs
     ports:
-      - "8080:8080"
-      - "8848:8848"
-      - "9848:9848"
+      - "28080:8080"
+      - "28848:8848"
+      - "29848:9848"
     depends_on:
       mysql:
         condition: service_healthy
