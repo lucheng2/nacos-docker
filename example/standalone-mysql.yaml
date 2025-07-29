@@ -16,8 +16,8 @@ services:
         condition: service_healthy
     restart: always
   mysql:
-    container_name: mysql
-    image: mysql:8.0.30
+    container_name: nacos-mysql
+    image: mysql:8
     env_file:
       - ../env/mysql.env
     volumes:
@@ -27,7 +27,7 @@ services:
       --character-set-server=utf8mb4
       --collation-server=utf8mb4_unicode_ci
     ports:
-      - "3306:3306"
+      - "13306:3306"
     healthcheck:
       test: [ "CMD", "mysqladmin" ,"ping", "-h", "localhost" ]
       interval: 5s
